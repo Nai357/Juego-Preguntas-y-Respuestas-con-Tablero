@@ -1,0 +1,244 @@
+{
+  "preguntas": [
+    {
+      "id": 0,
+      "pregunta": "¿Cuál es la capital de Francia?",
+      "opciones": ["Londres", "París", "Madrid"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 1,
+      "pregunta": "¿Cuál es el río más largo del mundo?",
+      "opciones": ["Nilo", "Amazonas", "Yangtsé"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 2,
+      "pregunta": "¿En qué país se encuentra la Gran Barrera de Coral?",
+      "opciones": ["Australia", "Brasil", "México"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 3,
+      "pregunta": "¿Quién escribió 'Don Quijote de la Mancha'?",
+      "opciones": ["Miguel de Cervantes", "Gabriel García Márquez", "Pablo Neruda"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Cuál es el metal más caro del mundo?",
+      "opciones": ["Oro", "Platino", "Rodio"],
+      "respuesta_correcta": 2
+    },
+    {
+      "id": 5,
+      "pregunta": "¿Qué planeta es conocido como 'el planeta rojo'?",
+      "opciones": ["Venus", "Marte", "Júpiter"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Cuál es el océano más grande del mundo?",
+      "opciones": ["Atlántico", "Pacífico", "Índico"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Quién pintó la 'Mona Lisa'?",
+      "opciones": ["Leonardo da Vinci", "Vincent van Gogh", "Pablo Picasso"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 8,
+      "pregunta": "¿Cuál es el país con mayor población del mundo?",
+      "opciones": ["India", "China", "Estados Unidos"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Cuál es el metal más ligero que existe?",
+      "opciones": ["Aluminio", "Titanio", "Litio"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Cuál es el océano más frío del mundo?",
+      "opciones": ["Ártico", "Antártico", "Atlántico"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 11,
+      "pregunta": "¿Quién escribió la obra 'Romeo y Julieta'?",
+      "opciones": ["William Shakespeare", "Charles Dickens", "Jane Austen"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Cuál es el monte más alto del mundo?",
+      "opciones": ["Everest", "K2", "Mont Blanc"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Cuál es el animal terrestre más rápido?",
+      "opciones": ["Guepardo", "León", "Elefante"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Quién fue el primer hombre en pisar la Luna?",
+      "opciones": ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 15,
+      "pregunta": "¿Cuál es el símbolo químico del oro?",
+      "opciones": ["O", "Au", "Ag"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 16,
+      "pregunta": "¿En qué año comenzó la Segunda Guerra Mundial?",
+      "opciones": ["1939", "1914", "1945"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Quién fue el primer presidente de Estados Unidos?",
+      "opciones": ["George Washington", "Thomas Jefferson", "Abraham Lincoln"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Qué país ganó la Copa del Mundo de la FIFA en 2018?",
+      "opciones": ["Francia", "Brasil", "Alemania"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 19,
+      "pregunta": "¿Cuál es el hueso más largo del cuerpo humano?",
+      "opciones": ["Fémur", "Húmero", "Tibia"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 20,
+      "pregunta": "¿Quién fue el autor de la teoría de la relatividad?",
+      "opciones": ["Albert Einstein", "Isaac Newton", "Galileo Galilei"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 21,
+      "pregunta": "¿Cuál es la montaña más alta de África?",
+      "opciones": ["Monte Kilimanjaro", "Monte Kenia", "Monte Elbrús"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 22,
+      "pregunta": "¿En qué ciudad se encuentra la famosa Torre Eiffel?",
+      "opciones": ["Londres", "Roma", "París"],
+      "respuesta_correcta": 2
+    },
+    {
+      "id": 23,
+      "pregunta": "¿Cuál es la capital de Japón?",
+      "opciones": ["Seúl", "Pekín", "Tokio"],
+      "respuesta_correcta": 2
+    },
+    {
+      "id": 24,
+      "pregunta": "¿Qué presidente de Estados Unidos proclamó la emancipación de los esclavos?",
+      "opciones": ["Abraham Lincoln", "George Washington", "Thomas Jefferson"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 25,
+      "pregunta": "¿En qué continente se encuentra el desierto del Sahara?",
+      "opciones": ["Asia", "África", "América del Norte"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 26,
+      "pregunta": "¿Cuál es el país más grande del mundo por territorio?",
+      "opciones": ["Rusia", "Canadá", "Estados Unidos"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 27,
+      "pregunta": "¿Quién fue el primer emperador romano?",
+      "opciones": ["Julio César", "Nerón", "Augusto"],
+      "respuesta_correcta": 2
+    },
+    {
+      "id": 28,
+      "pregunta": "¿En qué año se firmó la Declaración de Independencia de Estados Unidos?",
+      "opciones": ["1776", "1789", "1804"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 29,
+      "pregunta": "¿Qué famoso científico propuso la teoría del Big Bang?",
+      "opciones": ["Stephen Hawking", "Carl Sagan", "George Lemaitre"],
+      "respuesta_correcta": 2
+    },
+    {
+      "id": 30,
+      "pregunta": "¿Cuál es el océano más profundo del mundo?",
+      "opciones": ["Atlántico", "Pacífico", "Índico"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 31,
+      "pregunta": "¿Quién pintó 'La noche estrellada'?",
+      "opciones": ["Vincent van Gogh", "Pablo Picasso", "Claude Monet"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 32,
+      "pregunta": "¿Qué instrumento se utiliza para medir la temperatura?",
+      "opciones": ["Termómetro", "Barómetro", "Higrómetro"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 33,
+      "pregunta": "¿Cuál es el país con mayor número de islas en el mundo?",
+      "opciones": ["Suecia", "Indonesia", "Filipinas"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 34,
+      "pregunta": "¿Quién fue el autor de 'La Odisea'?",
+      "opciones": ["Homero", "Platón", "Aristóteles"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 35,
+      "pregunta": "¿En qué ciudad se encuentra la famosa ópera Sydney Opera House?",
+      "opciones": ["Sydney", "Melbourne", "Brisbane"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 36,
+      "pregunta": "¿Qué año marcó el comienzo de la Revolución Francesa?",
+      "opciones": ["1789", "1804", "1815"],
+      "respuesta_correcta": 0
+    },
+    {
+      "id": 37,
+      "pregunta": "¿Quién fue el primer presidente de México?",
+      "opciones": ["Benito Juárez", "Miguel Hidalgo", "Guadalupe Victoria"],
+      "respuesta_correcta": 2
+    },
+    {
+      "id": 38,
+      "pregunta": "¿Qué elemento químico tiene el símbolo 'H'?",
+      "opciones": ["Helio", "Hidrógeno", "Hafnio"],
+      "respuesta_correcta": 1
+    },
+    {
+      "id": 39,
+      "pregunta": "¿Qué elemento químico tiene el símbolo 'H'?",
+      "opciones": ["Helio", "Hidrógeno", "Hafnio"],
+      "respuesta_correcta": 1
+    }
+  ]
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="/socket.io/socket.io.js"></script>
+    <title>Juego</title>
+    <style>
+        body{
+            background-color: rgb(244, 206, 139);
+        }
+        h1 {
+            text-shadow: 2px 2px;
+        }
+        .dado{
+            height: 100px;
+            width: 100px;
+        }
+        #ludo{
+            height: 150px;
+            width: 250px;
+        }
+        #divdado:hover{
+            cursor: pointer;
+        }
+        .ficha{
+            background-color: rgb(149, 241, 155);
+        }
+        .casilla {
+            height: 50px;
+            background-color: rgb(211, 211, 211);
+            border: 1px solid gray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            border-radius: 4px;
+        }
+        #casilla-0,
+        #casilla-21{
+            background-color: rgb(126, 83, 133);
+            font-weight: bold;
+        }
+        #jugadores {
+            margin-top: 20px;
+        }
+        #aceptar{
+            background-color: rgb(61, 180, 61);
+        }
+        #cancelar{
+            background-color: rgb(181, 50, 50);
+        }
+    </style>
+</head>
+<body id="body">
+    <div class="container-fluid">
+        <h1 class="text-center">Juego de Preguntas y Respuestas</h1>
+        <div class="row">
+            <!-- Preguntas -->
+            <div class="col-lg-3 col-md-6">
+                <div id="pregunta" class="pregunta">
+                    <h3>Pregunta:</h3>
+                    <p id ="parrafo-pregunta"></p>
+                    <form>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="respuesta" id="respuesta1" value="paris">
+                            <label id = "respuesta1.lab" class="form-check-label" for="respuesta1">
+                               
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="respuesta" id="respuesta2" value="madrid">
+                            <label  id = "respuesta2.lab" class="form-check-label" for="respuesta2">
+                              
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="respuesta" id="respuesta3" value="roma">
+                            <label id = "respuesta3.lab" class="form-check-label" for="respuesta3">
+                            
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-primary mt-2" id="aceptar">Aceptar</button>
+                     <!--   <button type="button" class="btn btn-secondary mt-2" id="cancelar">Cancelar</button>  -->
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Dado -->
+            <div class="col-lg-2 col-md-3 mt-5" id="divdado">
+                <img class="dado" id="imgdado" src="/imagenes/dado3.png" alt="Dado">
+            </div>
+    
+            <!-- Jugadores -->
+            <div class="col-lg-4 col-md-6">
+                <div id="jugadores">
+                    <div class="form-group" id="nombresJugadores">
+                        <h4>Ingrese su nombre y elija un color:</h4>
+                        <div class="d-flex">
+                            <input type="text" class="form-control me-2" id="nombreJugador" placeholder="Ingrese su nombre">
+                            <select class="form-select" id="colorJugador">
+                                <option value="rgb(181, 50, 50)">Rojo</option>
+                                <option value="rgb(177, 177, 63)">Amarillo</option>
+                                <option value="rgb(61, 180, 61)">Verde</option>
+                                <option value="rgb(47, 47, 147)">Azul</option>
+                            </select>
+                            <button type="button" class="btn btn-primary ms-2" id="confirmarJugador">OK</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div id="mostrarTurno" class="d-flex align-items-center">
+                            <h4 class="mt-3 mb-3">Turno actual:</h4>
+                            <p id="turnoActual" class="mb-0 ms-2"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Código de Partida -->
+            <div class="col-lg-3 col-md-6">
+                <div class="d-flex align-items-center">
+                    <h4 class="mb-0">Código de Partida:</h4>
+                    <p id="codigoPartida" class="mb-0 ms-2"></p>
+                </div>
+                <img src="/imagenes/ludo.png" alt="ludo" id="ludo" class="mt-2 img-fluid"/>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tablero de casillas -->
+    <div class="tablero mt-5">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-2">
+                    <div class="casilla text-center" id="casilla-0">Entrada</div>
+                </div>
+                <div class="col-2">
+                    <div id="1" class="casilla text-center">1</div>
+                </div>
+                <div class="col-2">
+                    <div id="2" class="casilla text-center">2</div>
+                </div>
+                <div class="col-2">
+                    <div id="3" class="casilla text-center">3</div>
+                </div>
+                <div class="col-2">
+                    <div id="4" class="casilla text-center">4</div>
+                </div>
+                <div class="col-2">
+                    <div id="5" class="casilla text-center">5</div>
+                </div>
+                <div class="col-2">
+                    <div id="6" class="casilla text-center">6</div>
+                </div>
+                <div class="col-2">
+                    <div id="7" class="casilla text-center">7</div>
+                </div>
+                <div class="col-2">
+                    <div id="8" class="casilla text-center">8</div>
+                </div>
+                <div class="col-2">
+                    <div id="9" class="casilla text-center">9</div>
+                </div>
+                <div class="col-2">
+                    <div id="10" class="casilla text-center">10</div>
+                </div>
+                <div class="col-2">
+                    <div id="11" class="casilla text-center">11</div>
+                </div>
+                <div class="col-2">
+                    <div id="12" class="casilla text-center">12</div>
+                </div>
+                <div class="col-2">
+                    <div id="13" class="casilla text-center">13</div>
+                </div>
+                <div class="col-2">
+                    <div id="14" class="casilla text-center">14</div>
+                </div>
+                <div class="col-2">
+                    <div id="15" class="casilla text-center">15</div>
+                </div>
+                <div class="col-2">
+                    <div id="16" class="casilla text-center">16</div>
+                </div>
+                <div class="col-2">
+                    <div id="17" class="casilla text-center">17</div>
+                </div>
+                <div class="col-2">
+                    <div id="18" class="casilla text-center">18</div>
+                </div>
+                <div class="col-2">
+                    <div id="19" class="casilla text-center">19</div>
+                </div>
+                <div class="col-2">
+                    <div id="20" class="casilla text-center">20</div>
+                </div>
+                <div class="col-2">
+                    <div class="casilla text-center" id="casilla-21">Salida</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const codigo = urlParams.get('codigo');
+            if (codigo) {
+                document.getElementById('codigoPartida').textContent = codigo;
+            }
+            else
+                obtenerCodigoAleatorio();
+        };
+
+        const codigoDePartida = document.getElementById('codigoPartida').textContent;
+
+        function obtenerCodigoAleatorio() {
+        fetch('/codigo-aleatorio')
+            .then(response => response.text())
+            .then(codigo => {
+                var cod = document.getElementById("codigoPartida")
+                cod.textContent = codigo;
+
+                return fetch('/guardarPartida', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ codigo: codigo })   
+                });
+            })
+            .catch(error => {
+                alert(error.message);
+            });
+        }
+
+        const socket = io();
+
+        // Event listener on click del DADO
+        let imagen = document.getElementById('imgdado');
+        imagen.addEventListener('click',tirarDado);
+
+        function tirarDado(){
+            let num= document.getElementById("codigoPartida").textContent;
+            socket.emit('mensaje',{num:num,id:id_jugador}) 
+        }
+
+
+        function evaluarRespuesta(){
+            const codigo=document.getElementById("codigoPartida").textContent;
+            const radios =document.querySelectorAll('input[name="respuesta"]')
+            let botonApretado;
+
+            radios.forEach(function (radio) {
+                if(radio.checked){
+                    botonApretado=radio.value;
+                }
+            })
+            if (!botonApretado)
+                alert('Por favor seleccione una respuesta.')
+            socket.emit('respuesta',{cod:codigo,resp:botonApretado,id:id_jugador})
+          
+        }
+
+        socket.on('mensaje',(ob)=>{
+            let num=document.getElementById("codigoPartida").textContent;
+            if(num === ob.partida){
+                if (ob.preg.num<7){
+                     imagen.src=`/imagenes/dado${ob.preg.num}.png`;
+                     desmarcarRadios();
+                     document.getElementById("respuesta1.lab").textContent=ob.preg.opciones[0];
+                     document.getElementById("respuesta1").value=ob.preg.opciones[0];
+                     document.getElementById("respuesta2.lab").textContent=ob.preg.opciones[1];
+                     document.getElementById("respuesta2").value=ob.preg.opciones[1];
+                     document.getElementById("respuesta3.lab").textContent=ob.preg.opciones[2];
+                     document.getElementById("respuesta3").value=ob.preg.opciones[2];
+                     document.getElementById("parrafo-pregunta").textContent=ob.preg.pregunta;
+                     document.getElementById("pregunta").p=ob.preg.pregunta
+
+                     document.getElementById('aceptar').addEventListener('click',evaluarRespuesta)
+                     if(ob.preg.jugador.posicionDestino >=21){
+                        document.getElementById('casilla-21').textContent="casilla destino "+ob.preg.jugador.nombre;
+                        document.getElementById('casilla-21').style.backgroundColor=ob.preg.jugador.color;
+                     }else{
+                        document.getElementById(ob.preg.jugador.posicionDestino).textContent="casilla destino "+ob.preg.jugador.nombre;
+                        document.getElementById(ob.preg.jugador.posicionDestino).style.backgroundColor=ob.preg.jugador.color;
+                    }
+
+                }else{
+                    if(ob.id === id_jugador){
+                        if (ob.preg.num ==9)
+                             alert(ob.preg.pregunta)
+                        else{
+                            imagen.src=`/imagenes/dado${ob.preg.opciones[0]}.png`;
+                            alert(ob.preg.pregunta)
+                        }
+                    }    
+                }    
+            }   
+        });
+
+        function desmarcarRadios() {
+            const radios = document.querySelectorAll('input[name="respuesta"]');
+            radios.forEach(radio => {
+                radio.checked = false;
+            });
+        }
+
+
+        socket.on('ficha',(fichaOb) =>{
+            if (fichaOb.cod==document.getElementById("codigoPartida").textContent){
+            document.getElementById("turnoActual").textContent = fichaOb.actual;
+            crearFichaJugador(fichaOb.nombre,fichaOb.color);}
+        });
+
+        socket.on('exitoFalla',(objExitoFalla)=>{
+            if (objExitoFalla.cod==document.getElementById("codigoPartida").textContent){
+                document.getElementById('turnoActual').textContent=objExitoFalla.valida.proximoJugador
+                console.log(objExitoFalla.valida.correcta)
+                if(objExitoFalla.valida.correcta){
+                    if(objExitoFalla.valida.jugador.posicionActual != 0){
+                        document.getElementById(objExitoFalla.valida.jugador.posicionActual).textContent=objExitoFalla.valida.jugador.posicionActual;
+                        document.getElementById(objExitoFalla.valida.jugador.posicionActual).style.backgroundColor=  "rgb(211, 211, 211)";
+                    } 
+                    else if(objExitoFalla.valida.jugador.posicionActual == 0) {
+                        const fichaActual = document.querySelector(`.ficha[data-nombre="${objExitoFalla.valida.jugador.nombre}"]`);
+                        if (fichaActual) {
+                            fichaActual.remove();
+                        }
+
+                    } 
+                    if(objExitoFalla.valida.avanza != 21){
+                    document.getElementById(objExitoFalla.valida.avanza).textContent=objExitoFalla.valida.jugador.nombre;
+                    document.getElementById(objExitoFalla.valida.avanza).style.backgroundColor=objExitoFalla.valida.jugador.color;
+                    }
+                    else if(objExitoFalla.valida.avanza ==21){
+                        document.getElementById('casilla-21').textContent=objExitoFalla.valida.jugador.nombre;
+                        document.getElementById('casilla-21').style.backgroundColor=objExitoFalla.valida.jugador.color;
+                        alert(objExitoFalla.valida.exitoFalla)
+                        deshabilitarElementos()
+                    }
+                }
+                else  if(objExitoFalla.valida.avanza != -1){  
+                    document.getElementById(objExitoFalla.valida.avanza).textContent=objExitoFalla.valida.avanza;
+                    document.getElementById(objExitoFalla.valida.avanza).style.backgroundColor= "rgb(211, 211, 211)";
+                }   
+                // if(objExitoFalla.id==id_jugador)
+                //     alert(objExitoFalla.valida.exitoFalla)
+                // else{
+                    // if((objExitoFalla.valida.avanza != -1) & (objExitoFalla.valida.avanza != 21))
+                    //      alert('Comienza su turno')
+                //}    
+            }
+        })
+
+        function deshabilitarElementos() {
+        // Deshabilitar el dado
+        document.getElementById('divdado').innerHTML="";
+
+        document.getElementById('pregunta').innerHTML="";
+
+        // Deshabilitar los botones de radio y los botones de aceptar
+        // const formElements = document.getElementById('formPregunta').elements;
+        //     for (let i = 0; i < formElements.length; i++) {
+        //         formElements[i].disabled = true;
+        //     }
+    }
+
+        //Guardar datos de jugadores
+        let cod,name,color;
+
+        const confirmarJugador = document.getElementById('confirmarJugador')
+        confirmarJugador.addEventListener("click", confirmarJug )
+
+        function confirmarJug(){
+            name = document.getElementById('nombreJugador').value;
+            color = document.getElementById('colorJugador').value;
+            cod = document.getElementById('codigoPartida').textContent;
+
+            if (name == null || name == '') {
+                alert('Por favor ingrese su nombre.')
+            }
+            else {
+                if (id_jugador==0)
+                    agregarJugador(parseInt(cod),name,color);
+                    document.getElementById('nombresJugadores').innerHTML=""
+            }
+        };
+
+
+        var id_jugador=0;
+        function agregarJugador(codigoPartida, nombre, color) {
+            fetch(`/agregarJugador/${codigoPartida}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ nombre, color })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status!="error"){
+                    id_jugador = data.id_jugador;
+                    let fichaOb=({
+                        nombre:nombre,
+                        color:color,
+                        cod:codigoPartida,
+                        actual:data.nom
+                    })
+                    socket.emit('ficha',(fichaOb));
+    
+                }else
+                     alert(data.mensaje)
+            })
+            .catch(error => {
+                alert(error.message);
+            });
+        } 
+        function crearFichaJugador(nombre, color) {
+            const ficha = document.createElement('div');
+            ficha.classList.add('ficha');
+            ficha.style.backgroundColor = color;
+            ficha.textContent = nombre;
+            ficha.setAttribute('data-nombre', nombre); 
+            const fichasEntrada = document.getElementById('casilla-0');
+            fichasEntrada.appendChild(ficha);
+        }
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
